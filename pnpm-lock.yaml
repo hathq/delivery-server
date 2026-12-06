@@ -32,10 +32,10 @@ importers:
     devDependencies:
       '@hathq/delivery-server':
         specifier: 0.10.2
-        version: link:../..
+        version: 0.10.2
       '@playwright/test':
-        specifier: 1.65.1
-        version: 1.65.1
+        specifier: 1.65.2
+        version: 1.65.2
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -212,8 +212,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@hathq/delivery-server@0.10.2':
+    resolution: {integrity: sha512-SWf/RU4VH8cRvKQ8pKXxKQewnKwk8ITk12JKqJ33g3Fz3oVuztJCSgKfblaENctzwVf9SDNB7filgorKcGPYbw==}
+
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -236,6 +239,10 @@ packages:
   '@zixcel/view-delivery-contracts@0.10.5':
     resolution: {integrity: sha512-5em39Ld1BXZXV7t7o50/zrZSwAqZxuFwpkN+0sFb9QK74cQZqGmk0m760akGzMIPUtk7ifhLfxe6hPGFEJPhug==}
 
+  '@zixcel/view-delivery@0.10.6':
+    resolution: {integrity: sha512-BXHYJPRxsu6aqp7/qPkb/U4qb19YU9zRgqwvqaKac64Qj/PLcvfF7GsDdMEsvSAziLhSMdG/KnVOTo8mqMD5dw==}
+    engines: {node: ^22.23.4 || ^24.22.1 || ^26.12.1}
+
   '@zixcel/view-delivery@0.10.7':
     resolution: {integrity: sha512-fqor3XDOBEWo8B4xBvtxde0Al7GCPbXFiD4B86vw0jyeS3CZ2ZdyuhOV9EbzE2hstYiQ61B1gQ2NOhpdwuD1Vg==}
     engines: {node: ^22.23.4 || ^24.22.1 || ^26.12.1}
@@ -248,13 +255,13 @@ packages:
   ohash@2.0.12:
     resolution: {integrity: sha512-65S/5gk9YSsaRjcyf7Nfa6h/d3E8/1gslpXfI4W7Dxn/oap8IKRuNT5VXkLQ1YFKIEg4apRY4Pj6aiwFzrDdmw==}
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -263,6 +270,18 @@ packages:
 
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
+
+  ws@8.22.0:
+    resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
 
   ws@8.23.0:
     resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
@@ -360,9 +379,16 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@playwright/test@1.65.1':
+  '@hathq/delivery-server@0.10.2':
     dependencies:
-      playwright: 1.65.1
+      '@zixcel/view-delivery': 0.10.6
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@playwright/test@1.65.2':
+    dependencies:
+      playwright: 1.65.2
 
   '@types/node@24.12.0':
     dependencies:
@@ -389,6 +415,18 @@ snapshots:
     dependencies:
       '@zixcel/interaction': 0.10.1
       '@zixcel/projection-contracts': 0.10.5
+
+  '@zixcel/view-delivery@0.10.6':
+    dependencies:
+      '@crowsi/browser-security': 0.10.0
+      '@crowsi/transport-foundation': 0.10.0
+      '@types/node': 24.12.0
+      '@zixcel/projection-contracts': 0.10.5
+      '@zixcel/view-delivery-contracts': 0.10.5
+      ws: 8.22.0
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
 
   '@zixcel/view-delivery@0.10.7':
     dependencies:
@@ -433,14 +471,16 @@ snapshots:
 
   ohash@2.0.12: {}
 
-  playwright-core@1.65.1: {}
+  playwright-core@1.65.2: {}
 
-  playwright@1.65.1:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   three@0.186.1: {}
 
   undici-types@7.16.0: {}
+
+  ws@8.22.0: {}
 
   ws@8.23.0: {}
